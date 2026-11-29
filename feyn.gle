@@ -1967,12 +1967,16 @@ sub Pattern1 ffl
 		fpi = fd*eval(format$(fp,"dec prepend DashPattern"))
 		if fpc>0 then
 		    if fpa>=fpb then
-			amove fpa 0
-			aline fpi 0
+			if fpi-fpa>fe then
+			    amove fpa 0
+			    aline fpi 0
+			end if
 		    else
 			if fpi>=fpb then
-			    amove fpb 0
-			    aline fpi 0
+			    if fpi-fpb>fe then
+				amove fpb 0
+				aline fpi 0
+			    end if
 			end if
 		    end if
 		end if
@@ -1988,12 +1992,16 @@ sub Pattern1 ffl
 		fpi = fd*eval(format$(fp,"dec prepend DashPattern"))
 		if fpc>0 then
 		    if fpe>=fpi then
-			amove fpa 0
-			aline fpi 0
+			if fpi-fpa>fe then
+			    amove fpa 0
+			    aline fpi 0
+			end if
 		    else
 			if fpe>=fpa then
-			    amove fpa 0
-			    aline fpe 0
+			    if fpe-fpa>fe then
+				amove fpa 0
+				aline fpe 0
+			    end if
 			end if
 		    end if
 		end if
@@ -2111,17 +2119,21 @@ sub Pattern0 ffr ffl ffa
 		    fpi = fd*eval(format$(fp,"dec prepend DashPattern"))
 		    if fpc>0 then
 			if fpa>=fpb then
-			    if fc>0 then
-				arc ffr fc*fpa fc*fpi
-			    else
-				arc ffr fc*fpi fc*fpa
+			    if abs(fpi-fpa)>fe then
+				if fc>0 then
+				    arc ffr fc*fpa fc*fpi
+				else
+				    arc ffr fc*fpi fc*fpa
+				end if
 			    end if
 			else
 			    if fpi>=fpb then
-				if fc>0 then
-				    arc ffr fc*fpb fc*fpi
-				else
-				    arc ffr fc*fpi fc*fpb
+				if abs(fpi-fpb)>fe then
+				    if fc>0 then
+					arc ffr fc*fpb fc*fpi
+				    else
+					arc ffr fc*fpi fc*fpb
+				    end if
 				end if
 			    end if
 			end if
@@ -2138,17 +2150,21 @@ sub Pattern0 ffr ffl ffa
 		    fpi = fd*eval(format$(fp,"dec prepend DashPattern"))
 		    if fpc>0 then
 			if fpe>=fpi then
-			    if fc>0 then
-				arc ffr fc*fpa fc*fpi
-			    else
-				arc ffr fc*fpi fc*fpa
+			    if abs(fpi-fpa)>fe then
+				if fc>0 then
+				    arc ffr fc*fpa fc*fpi
+				else
+				    arc ffr fc*fpi fc*fpa
+				end if
 			    end if
 			else
 			    if fpe>=fpa then
-				if fc>0 then
-				    arc ffr fc*fpa fc*fpe
-				else
-				    arc ffr fc*fpe fc*fpa
+				if abs(fpe-fpa)>fe then
+				    if fc>0 then
+					arc ffr fc*fpa fc*fpe
+				    else
+					arc ffr fc*fpe fc*fpa
+				    end if
 				end if
 			    end if
 			end if
