@@ -2361,6 +2361,7 @@ DefArrowL = 0.2
 DefArrowA = 0.075
 ArrowL = DefArrowL ! length
 ArrowA = DefArrowA ! amplitude
+ArrowF = 0         ! fill with FillC$
 
 ! Arrow on the last line, fraction f from the beginning
 sub Arrow f
@@ -2380,9 +2381,17 @@ sub Arrow f
             begin rotate f1
                 amove fx1 fy1
                 begin origin
-                    aline -ArrowL ArrowA
-                    amove 0 0
-                    aline -ArrowL -ArrowA
+		    amove -ArrowL -ArrowA
+		    if ArrowF>0 then
+			begin path stroke fill FillC$
+			    aline 0 0
+			    aline -ArrowL ArrowA
+			    aline -ArrowL -ArrowA
+			end path
+		    else
+			aline 0 0
+			aline -ArrowL ArrowA
+		    end if
                 end origin
             end rotate
         end origin
@@ -2437,12 +2446,21 @@ sub Mom f
             begin rotate f1
                 amove fx1 fy1
                 begin origin
-                    amove MomL 0
-                    aline -MomL 0
-                    amove MomL 0
-                    aline MomL-ArrowL ArrowA
-                    amove MomL 0
-                    aline MomL-ArrowL -ArrowA
+                    amove -MomL 0
+                    aline MomL 0
+		    begin origin
+			amove -ArrowL -ArrowA
+			if ArrowF>0 then
+			    begin path stroke fill FillC$
+				aline 0 0
+				aline -ArrowL ArrowA
+				aline -ArrowL -ArrowA
+			    end path
+			else
+			    aline 0 0
+			    aline -ArrowL ArrowA
+			end if
+		    end origin
                 end origin
             end rotate
         end origin
@@ -2468,13 +2486,24 @@ sub DMom f
             begin rotate f1
                 amove fx1 fy1
                 begin origin
-                    amove MomL-ArrowL*DoubleA/ArrowA DoubleA
-                    aline -MomL DoubleA
-                    amove MomL-ArrowL*DoubleA/ArrowA -DoubleA
-                    aline -MomL -DoubleA
-                    amove MomL-ArrowL ArrowA
-                    aline MomL 0
-                    aline MomL-ArrowL -ArrowA
+		    amove -MomL DoubleA
+                    aline MomL-ArrowL*DoubleA/ArrowA DoubleA
+		    amove -MomL -DoubleA
+                    aline MomL-ArrowL*DoubleA/ArrowA -DoubleA
+		    amove MomL 0
+		    begin origin
+			amove -ArrowL -ArrowA
+			if ArrowF>0 then
+			    begin path stroke fill FillC$
+				aline 0 0
+				aline -ArrowL ArrowA
+				aline -ArrowL -ArrowA
+			    end path
+			else
+			    aline 0 0
+			    aline -ArrowL ArrowA
+			end if
+		    end origin
                 end origin
             end rotate
         end origin
@@ -2499,14 +2528,34 @@ sub Mom2 f
                 begin rotate f1
                     if fc>0 then
                         arc f2 -f0 0
-                        amove f2-ArrowA -ArrowL
-                        aline f2 0
-                        aline f2+ArrowA -ArrowL
+			begin translate f2 0
+			    amove ArrowA -ArrowL
+			    if ArrowF>0 then
+				begin path stroke fill FillC$
+				    aline 0 0
+				    aline -ArrowA -ArrowL
+				    aline ArrowA -ArrowL
+				end path
+			    else
+				aline 0 0
+				aline -ArrowA -ArrowL
+			    end if
+			end translate
                     else
                         arc f2 0 f0
-                        amove f2-ArrowA ArrowL
-                        aline f2 0
-                        aline f2+ArrowA ArrowL
+			begin translate f2 0
+			    amove -ArrowA ArrowL
+			    if ArrowF>0 then
+				begin path stroke fill FillC$
+				    aline 0 0
+				    aline ArrowA ArrowL
+				    aline -ArrowA ArrowL
+				end path
+			    else
+				aline 0 0
+				aline ArrowA ArrowL
+			    end if
+			end translate
                     end if
                 end rotate
             end origin
@@ -2540,15 +2589,35 @@ sub DMom2 f
                         if fc>0 then
                             arc f2-DoubleA -f0 -f3
                             arc f2+DoubleA -f0 -f4
-                            amove f2-ArrowA -ArrowL
-                            aline f2 0
-                            aline f2+ArrowA -ArrowL
+			    begin translate f2 0
+				amove ArrowA -ArrowL
+				if ArrowF>0 then
+				    begin path stroke fill FillC$
+					aline 0 0
+					aline -ArrowA -ArrowL
+					aline ArrowA -ArrowL
+				    end path
+				else
+				    aline 0 0
+				    aline -ArrowA -ArrowL
+				end if
+			    end translate
                         else
                             arc f2-DoubleA f3 f0
                             arc f2+DoubleA f4 f0
-                            amove f2-ArrowA ArrowL
-                            aline f2 0
-                            aline f2+ArrowA ArrowL
+			    begin translate f2 0
+				amove -ArrowA ArrowL
+				if ArrowF>0 then
+				    begin path stroke fill FillC$
+					aline 0 0
+					aline ArrowA ArrowL
+					aline -ArrowA ArrowL
+				    end path
+				else
+				    aline 0 0
+				    aline ArrowA ArrowL
+				end if
+			    end translate
                         end if
                     end rotate
                 end origin
