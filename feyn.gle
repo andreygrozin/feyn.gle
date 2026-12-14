@@ -36,7 +36,7 @@
 !                                                                      !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-! Drawing Feynman diagrams, version 1.2
+! Drawing Feynman diagrams, version 1.2.1
 ! for documentation see
 ! Drawing Feynman diagrams with GLE,
 ! Comp. Phys. Commun. 283 (2023) 108590
@@ -679,10 +679,10 @@ DefVertA = 0.1
 VertA = DefVertA ! size
 VertR = 0 ! rotate counterclockwise by the angle pi*VertR/n
 
-! Regular polygon
+! Regular n-gon
 sub PVert n
     fd = 2*pi/n
-    fm = 2*pi-fd
+    fm = 2*pi-0.5*fd
     begin origin
 	begin rotate 180*VertR/n
 	    begin path fill FillC$
@@ -692,6 +692,21 @@ sub PVert n
 		next fi
 		aline 0 VertA
 	    end path
+	end rotate
+    end origin
+end sub
+
+! n-ray star
+sub SVert n
+    fd = 2*pi/n
+    fm = 2*pi-0.5*fd
+    begin origin
+	begin rotate 180*VertR/n
+	    circle VertA fill GapC$
+	    for fi = 0 to fm step fd
+		amove 0 0
+		aline VertA*sin(fi) VertA*cos(fi)
+	    next fi
 	end rotate
     end origin
 end sub
