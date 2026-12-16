@@ -2374,9 +2374,40 @@ end sub
 
 DefArrowL = 0.2
 DefArrowA = 0.075
+DefArrowR = 1
 ArrowL = DefArrowL ! length
 ArrowA = DefArrowA ! amplitude
 ArrowF = 0         ! fill with FillC$
+ArrowR = DefArrowR ! curvature of the arcin filled arrows
+
+sub Arrow0
+    begin origin
+	if ArrowF>0 then
+	    if ArrowR>0 then
+	     	fax = ArrowA/ArrowR
+	     	far = sqrt(fax^2+ArrowA^2)
+	     	faa = 180/pi*atan(ArrowA/fax)
+		amove -ArrowL-fax 0
+		begin path stroke fill FillC$
+		    narc far faa -faa
+		    aline 0 0
+		    aline -ArrowL ArrowA
+		end path
+	    else
+		amove -ArrowL ArrowA
+		begin path stroke fill FillC$
+		    aline -ArrowL -ArrowA
+		    aline 0 0
+		    aline -ArrowL ArrowA
+		end path
+	    end if
+	else
+	    amove -ArrowL -ArrowA
+	    aline 0 0
+	    aline -ArrowL ArrowA
+	end if
+    end origin
+end sub
 
 ! Arrow on the last line, fraction f from the beginning
 sub Arrow f
@@ -2395,19 +2426,7 @@ sub Arrow f
             end if
             begin rotate f1
                 amove fx1 fy1
-                begin origin
-		    amove -ArrowL -ArrowA
-		    if ArrowF>0 then
-			begin path stroke fill FillC$
-			    aline 0 0
-			    aline -ArrowL ArrowA
-			    aline -ArrowL -ArrowA
-			end path
-		    else
-			aline 0 0
-			aline -ArrowL ArrowA
-		    end if
-                end origin
+		@Arrow0
             end rotate
         end origin
         grestore
@@ -2463,19 +2482,7 @@ sub Mom f
                 begin origin
                     amove -MomL 0
                     aline MomL 0
-		    begin origin
-			amove -ArrowL -ArrowA
-			if ArrowF>0 then
-			    begin path stroke fill FillC$
-				aline 0 0
-				aline -ArrowL ArrowA
-				aline -ArrowL -ArrowA
-			    end path
-			else
-			    aline 0 0
-			    aline -ArrowL ArrowA
-			end if
-		    end origin
+		    @Arrow0
                 end origin
             end rotate
         end origin
@@ -2506,19 +2513,7 @@ sub DMom f
 		    amove -MomL -DoubleA
                     aline MomL-ArrowL*DoubleA/ArrowA -DoubleA
 		    amove MomL 0
-		    begin origin
-			amove -ArrowL -ArrowA
-			if ArrowF>0 then
-			    begin path stroke fill FillC$
-				aline 0 0
-				aline -ArrowL ArrowA
-				aline -ArrowL -ArrowA
-			    end path
-			else
-			    aline 0 0
-			    aline -ArrowL ArrowA
-			end if
-		    end origin
+		    @Arrow0
                 end origin
             end rotate
         end origin
@@ -2544,32 +2539,16 @@ sub Mom2 f
                     if fc>0 then
                         arc f2 -f0 0
 			begin translate f2 0
-			    amove ArrowA -ArrowL
-			    if ArrowF>0 then
-				begin path stroke fill FillC$
-				    aline 0 0
-				    aline -ArrowA -ArrowL
-				    aline ArrowA -ArrowL
-				end path
-			    else
-				aline 0 0
-				aline -ArrowA -ArrowL
-			    end if
+			    begin rotate 90
+				@Arrow0
+			    end rotate
 			end translate
                     else
                         arc f2 0 f0
 			begin translate f2 0
-			    amove -ArrowA ArrowL
-			    if ArrowF>0 then
-				begin path stroke fill FillC$
-				    aline 0 0
-				    aline ArrowA ArrowL
-				    aline -ArrowA ArrowL
-				end path
-			    else
-				aline 0 0
-				aline ArrowA ArrowL
-			    end if
+			    begin rotate -90
+				@Arrow0
+			    end rotate
 			end translate
                     end if
                 end rotate
@@ -2605,33 +2584,17 @@ sub DMom2 f
                             arc f2-DoubleA -f0 -f3
                             arc f2+DoubleA -f0 -f4
 			    begin translate f2 0
-				amove ArrowA -ArrowL
-				if ArrowF>0 then
-				    begin path stroke fill FillC$
-					aline 0 0
-					aline -ArrowA -ArrowL
-					aline ArrowA -ArrowL
-				    end path
-				else
-				    aline 0 0
-				    aline -ArrowA -ArrowL
-				end if
+				begin rotate 90
+				    @Arrow0
+				end rotate
 			    end translate
                         else
                             arc f2-DoubleA f3 f0
                             arc f2+DoubleA f4 f0
 			    begin translate f2 0
-				amove -ArrowA ArrowL
-				if ArrowF>0 then
-				    begin path stroke fill FillC$
-					aline 0 0
-					aline ArrowA ArrowL
-					aline -ArrowA ArrowL
-				    end path
-				else
-				    aline 0 0
-				    aline ArrowA ArrowL
-				end if
+				begin rotate -90
+				    @Arrow0
+				end rotate
 			    end translate
                         end if
                     end rotate
